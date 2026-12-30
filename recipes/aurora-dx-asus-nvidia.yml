@@ -1,7 +1,7 @@
---- 
+---
 name: aurora-dx-asus-nvidia
 description: aurora-dx with Asus and Nvidia support.
-    
+
 base-image: ghcr.io/ublue-os/aurora-dx-nvidia-open
 image-version: stable
 
@@ -11,18 +11,16 @@ modules:
       - source: system
         destination: /
 
-    - type: dnf
+  - type: dnf
     repos:
       cleanup: true
       copr:
-        - atim/starship   # COSMIC only, drop for Aurora
         - lukenukem/asus-linux
         - wezfurlong/wezterm-nightly
         - lihaohong/yazi
         - yalter/niri-git
     install:
       packages:
-        - starship        # COSMIC only, drop for Aurora
         - asusctl
         - supergfxctl
         - asusctl-rog-gui
@@ -49,10 +47,10 @@ modules:
         - libxkbcommon-devel
         - openssl-devel
         - maven
-      
+
   - type: default-flatpaks
     configurations:
     - install:
       - app.zen_browser.zen
-              
+
   - type: signing
